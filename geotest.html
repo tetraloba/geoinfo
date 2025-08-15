@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+ <html lang="en">
+ <head>
+     <meta charset="UTF-8">
+     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+     <title>Location Tracking</title>
+ </head>
+ <body>
+    <div id="tgt"></div>
+     <script>
+         // 位置情報を送信する関数
+         function sendLocationToServer() {
+             navigator.geolocation.getCurrentPosition(function(position) {
+                 const latitude = position.coords.latitude;
+                 const longitude = position.coords.longitude;
+                 tgt.textContent = `${latitude} ${longitude}`
+ 
+                 // Fetch APIを使用して位置情報をサーバに送信
+                 fetch(`./update_geoinfo.php?latitude=${latitude}&longitude=${longitude}`)
+             });
+         }
+         let tgt = document.getElementById('tgt');
+         fetch(`./update_geoinfo.php?latitude=${3.50}&longitude=${4.37}`)
+
+        //  sendLocationToServer();
+         // 定期的に位置情報を送信するためのタイマーを設定
+         setInterval(sendLocationToServer, 5000); // 5秒ごとに送信
+     </script>
+ </body>
+ </html>

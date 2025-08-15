@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+        body {
+            background-color: black;
+        }
+    </style>
+    <title>Location Recorder</title>
+</head>
+<body>
+    <ul id="tgt"></ul>
+    <video controls width="640" height="480" loop>
+        <source src="blackout.mp4" />
+    </video>
+    <script>
+        // 位置情報を取得・表示する関数
+        function recordLocation() {
+            navigator.geolocation.getCurrentPosition(function(position) {
+                const time = (new Date()).getTime();
+                const latitude = position.coords.latitude;
+                const longitude = position.coords.longitude;
+                // 現在時刻と位置情報をセット
+                const li = document.createElement('li');
+                li.textContent = `"${time}","${latitude}","${longitude}"`
+                tgt.appendChild(li);
+            });
+        }
+
+        // function downloadCSV() {
+        //     for (const li of tgt.children) {
+        //         li.textContent;
+        //     }
+        // }
+
+        let tgt = document.getElementById('tgt');
+        // 定期的に位置情報を取得するためのタイマーを設定
+        setInterval(recordLocation, 5000); // 5秒ごとに取得
+    </script>
+ </body>
+ </html>
+ <!--
+    参考1: https://qiita.com/unotame/items/64c248fb8a596f276835
+    参考2: https://qiita.com/saki1198/items/4527083c83913592d84b
+ -->
+
